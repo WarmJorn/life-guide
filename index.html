@@ -183,7 +183,7 @@ button:active,.chip:active,.mbtn:active{scale:.955}
   <button class="tab" id="tbToc"><span class="tb-i"><svg viewBox="0 0 14 14" width="13" height="13" style="vertical-align:-2px" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M2 3.6h10M2 7h10M2 10.4h10"/></svg></span>目录</button>
   <button class="tab" id="tbSearch"><span class="tb-i">⌕</span>搜索</button>
   <button class="tab" id="tbFilter"><span class="tb-i"><svg viewBox="0 0 14 14" width="13" height="13" style="vertical-align:-2px" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"><path d="M2 2.6h10L8.4 7.4V12L5.6 10.4V7.4Z"/></svg></span>筛选</button>
-  <button class="tab" id="tbTop"><span class="tb-i">↑</span>回顶</button>
+  <button class="tab" id="tbTop"><span class="tb-i"><svg viewBox="0 0 14 14" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.6 8.8 7 4.4l4.4 4.4"/></svg></span>回顶</button>
 </nav>
 <div class="fpop-mask" id="fpopMask"></div>
 <div class="fpop" id="fpop">
@@ -256,7 +256,7 @@ const groups = [...new Set(SECS.map(s => s.group))];
 sideNav.innerHTML = groups.map(g => {
   const items = SECS.filter(s => s.group === g).map(s =>
     `<div class="nav-item" data-sec="${s.num}" title="${s.title}"><span class="n">${s.num}</span><span class="tt">${s.title}</span><span class="ct">${s.count}</span></div>`).join('');
-  return `<div class="grp" data-grp="${g}"><div class="grp-h"><span class="chev">▼</span>${g}</div><div class="grp-b">${items}</div></div>`;
+  return `<div class="grp" data-grp="${g}"><div class="grp-h"><span class="chev"><svg viewBox="0 0 14 14" width="10" height="10" style="vertical-align:0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.6 5.2 7 9.6l4.4-4.4"/></svg></span>${g}</div><div class="grp-b">${items}</div></div>`;
 }).join('');
 sideNav.addEventListener('click', e => {
   const h = e.target.closest('.grp-h');
@@ -350,7 +350,7 @@ function apply(){
       }
     }
     resultBar.classList.add('on');
-    resultBar.innerHTML = `全书搜索「${escJ(q.trim())}」：命中 <b>${shown}</b>${shown >= SEARCH_CAP ? '+' : ''} 条` + (curEv ? ` · ${EV_LABEL[curEv]}` : '') + (shown >= SEARCH_CAP ? `（仅显示前 ${SEARCH_CAP} 条，可细化关键词）` : '') + ` <span class="kbd-tip">←/→ 键切章</span>`;
+    resultBar.innerHTML = `全书搜索「${escJ(q.trim())}」：命中 <b>${shown}</b>${shown >= SEARCH_CAP ? '+' : ''} 条` + (curEv ? ` · ${EV_LABEL[curEv]}` : '') + (shown >= SEARCH_CAP ? `（仅显示前 ${SEARCH_CAP} 条，可细化关键词）` : '') + ` <span class="kbd-tip">左右方向键切章</span>`;
   } else {
     // 渐进加载：第 1 节数据随块 1 就位，其余节在后续数据块到达前先提示加载中
     if (!DATA_READY && curSec !== 1){
@@ -368,7 +368,7 @@ function apply(){
     }
     const s = BY_NUM[curSec];
     resultBar.classList.add('on');
-    resultBar.innerHTML = `<b>${s.title}</b> · ${shown} 条` + (curEv ? ` · ${EV_LABEL[curEv]}` : '') + ` <span class="kbd-tip">←/→ 键切章</span>`;
+    resultBar.innerHTML = `<b>${s.title}</b> · ${shown} 条` + (curEv ? ` · ${EV_LABEL[curEv]}` : '') + ` <span class="kbd-tip">左右方向键切章</span>`;
   }
   list.innerHTML = html;
   empty.classList.toggle('on', shown === 0);
