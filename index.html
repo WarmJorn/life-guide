@@ -128,10 +128,16 @@ footer{color:var(--sub);font-size:11.5px;text-align:center;padding:24px 10px 6px
 .dot{display:inline-block;width:9px;height:9px;border-radius:50%;flex-shrink:0}
 .dot.a{background:var(--a)} .dot.b{background:var(--b)} .dot.c{background:var(--c)} .dot.o{background:var(--o)}
 .empty-btn{display:block;margin:14px auto 0;border:1px solid var(--acc);background:none;color:var(--acc);border-radius:18px;padding:7px 22px;font-size:13px;font-weight:600;cursor:pointer}
+
+/* === 交互升级包（2026-12-12，iOS/ColorOS 风格：非线性动画+柔性按压反馈）=== */
+:root{--spring:cubic-bezier(.3,1.42,.44,1)}
+button:active,.chip:active,.mbtn:active{scale:.955}
+.card{transition:background .18s,translate .38s var(--spring),box-shadow .38s var(--spring)}
+.card:hover{translate:0 -2.5px;box-shadow:0 10px 24px rgba(60,50,40,.07)}
 </style>
 </head>
 <body>
-<noscript><div class="ns-tip">⚠️ 此面板需要 JavaScript 才能检索、筛选和切换章节。<br>微信内请点右上角「···」选择「在浏览器打开」；或在电脑上用浏览器直接打开本文件。</div></noscript>
+<noscript><div class="ns-tip">此面板需要 JavaScript 才能检索、筛选和切换章节。<br>微信内请点右上角「···」选择「在浏览器打开」；或在电脑上用浏览器直接打开本文件。</div></noscript>
 <div class="layout">
   <aside class="sidebar">
     <div class="brand">
@@ -174,9 +180,9 @@ footer{color:var(--sub);font-size:11.5px;text-align:center;padding:24px 10px 6px
 
 <!-- 移动端底部导航栏 -->
 <nav class="tabbar" id="tabbar">
-  <button class="tab" id="tbToc"><span class="tb-i">☰</span>目录</button>
+  <button class="tab" id="tbToc"><span class="tb-i"><svg viewBox="0 0 14 14" width="13" height="13" style="vertical-align:-2px" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M2 3.6h10M2 7h10M2 10.4h10"/></svg></span>目录</button>
   <button class="tab" id="tbSearch"><span class="tb-i">⌕</span>搜索</button>
-  <button class="tab" id="tbFilter"><span class="tb-i">⚖</span>筛选</button>
+  <button class="tab" id="tbFilter"><span class="tb-i"><svg viewBox="0 0 14 14" width="13" height="13" style="vertical-align:-2px" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"><path d="M2 2.6h10L8.4 7.4V12L5.6 10.4V7.4Z"/></svg></span>筛选</button>
   <button class="tab" id="tbTop"><span class="tb-i">↑</span>回顶</button>
 </nav>
 <div class="fpop-mask" id="fpopMask"></div>
@@ -194,7 +200,7 @@ footer{color:var(--sub);font-size:11.5px;text-align:center;padding:24px 10px 6px
 <div class="sheet" id="sheet">
   <div class="sheet-h">
     <div class="grabber"></div>
-    <div class="row"><h2>选择章节</h2><button class="sheet-close" id="sheetClose">✕</button></div>
+    <div class="row"><h2>选择章节</h2><button class="sheet-close" id="sheetClose"><svg viewBox="0 0 14 14" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M3 3l8 8M11 3l-8 8"/></svg></button></div>
   </div>
   <div class="sheet-b" id="sheetBody"></div>
 </div>
